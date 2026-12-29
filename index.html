@@ -36,11 +36,13 @@
         <script src="js/leaflet.photon.js"></script>
         <script src="data/LIGNEgeojson_1.js"></script>
         <script src="data/POINTSgeojson_2.js"></script>
-        <script src="data/POLYGONESgeojson_3.js"></script>
+        <script src="data/points_fixes_msurs_3.js"></script>
+        <script src="data/Point_reference_4.js"></script>
+        <script src="data/POLYGONESgeojson_5.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[45.38554632636328,-71.91810249768028],[45.39586647987695,-71.88776378540842]]);
+        }).fitBounds([[45.384004403676435,-71.92179073331478],[45.394325506131366,-71.89145225264605]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -164,7 +166,7 @@
             return {
                 pane: 'pane_LIGNEgeojson_1',
                 opacity: 1,
-                color: 'rgba(247,148,50,1.0)',
+                color: 'rgba(225,89,137,1.0)',
                 dashArray: '',
                 lineCap: 'square',
                 lineJoin: 'bevel',
@@ -215,7 +217,7 @@
         function style_POINTSgeojson_2_0() {
             return {
                 pane: 'pane_POINTSgeojson_2',
-                radius: 4.0,
+                radius: 3.6,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -224,7 +226,7 @@
                 weight: 1,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(22,56,244,1.0)',
+                fillColor: 'rgba(35,10,229,1.0)',
                 interactive: true,
             }
         }
@@ -248,7 +250,7 @@
         });
         bounds_group.addLayer(layer_POINTSgeojson_2);
         map.addLayer(layer_POINTSgeojson_2);
-        function pop_POLYGONESgeojson_3(feature, layer) {
+        function pop_points_fixes_msurs_3(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -273,9 +275,122 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_POLYGONESgeojson_3_0() {
+        function style_points_fixes_msurs_3_0() {
             return {
-                pane: 'pane_POLYGONESgeojson_3',
+                pane: 'pane_points_fixes_msurs_3',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(245,18,18,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_points_fixes_msurs_3');
+        map.getPane('pane_points_fixes_msurs_3').style.zIndex = 403;
+        map.getPane('pane_points_fixes_msurs_3').style['mix-blend-mode'] = 'normal';
+        var layer_points_fixes_msurs_3 = new L.geoJson(json_points_fixes_msurs_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_points_fixes_msurs_3',
+            layerName: 'layer_points_fixes_msurs_3',
+            pane: 'pane_points_fixes_msurs_3',
+            onEachFeature: pop_points_fixes_msurs_3,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_points_fixes_msurs_3_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_points_fixes_msurs_3);
+        map.addLayer(layer_points_fixes_msurs_3);
+        function pop_Point_reference_4(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="MEAN_X" colspan="2"><strong>MEAN_X</strong><br />' + (feature.properties['MEAN_X'] !== null ? autolinker.link(String(feature.properties['MEAN_X']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="MEAN_Y" colspan="2"><strong>MEAN_Y</strong><br />' + (feature.properties['MEAN_Y'] !== null ? autolinker.link(String(feature.properties['MEAN_Y']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Point_reference_4_0() {
+            return {
+                pane: 'pane_Point_reference_4',
+                radius: 3.6,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(236,236,55,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Point_reference_4');
+        map.getPane('pane_Point_reference_4').style.zIndex = 404;
+        map.getPane('pane_Point_reference_4').style['mix-blend-mode'] = 'normal';
+        var layer_Point_reference_4 = new L.geoJson(json_Point_reference_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Point_reference_4',
+            layerName: 'layer_Point_reference_4',
+            pane: 'pane_Point_reference_4',
+            onEachFeature: pop_Point_reference_4,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_Point_reference_4_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_Point_reference_4);
+        map.addLayer(layer_Point_reference_4);
+        function pop_POLYGONESgeojson_5(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="type_objet" colspan="2"><strong>type_objet</strong><br />' + (feature.properties['type_objet'] !== null ? autolinker.link(String(feature.properties['type_objet']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="date_heure" colspan="2"><strong>date_heure</strong><br />' + (feature.properties['date_heure'] !== null ? autolinker.link(String(feature.properties['date_heure']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="precision_horizontale" colspan="2"><strong>precision_horizontale</strong><br />' + (feature.properties['precision_horizontale'] !== null ? autolinker.link(String(feature.properties['precision_horizontale']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="remarques" colspan="2"><strong>remarques</strong><br />' + (feature.properties['remarques'] !== null ? autolinker.link(String(feature.properties['remarques']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_POLYGONESgeojson_5_0() {
+            return {
+                pane: 'pane_POLYGONESgeojson_5',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -284,26 +399,28 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(237,7,29,1.0)',
+                fillColor: 'rgba(164,113,88,1.0)',
                 interactive: true,
             }
         }
-        map.createPane('pane_POLYGONESgeojson_3');
-        map.getPane('pane_POLYGONESgeojson_3').style.zIndex = 403;
-        map.getPane('pane_POLYGONESgeojson_3').style['mix-blend-mode'] = 'normal';
-        var layer_POLYGONESgeojson_3 = new L.geoJson(json_POLYGONESgeojson_3, {
+        map.createPane('pane_POLYGONESgeojson_5');
+        map.getPane('pane_POLYGONESgeojson_5').style.zIndex = 405;
+        map.getPane('pane_POLYGONESgeojson_5').style['mix-blend-mode'] = 'normal';
+        var layer_POLYGONESgeojson_5 = new L.geoJson(json_POLYGONESgeojson_5, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_POLYGONESgeojson_3',
-            layerName: 'layer_POLYGONESgeojson_3',
-            pane: 'pane_POLYGONESgeojson_3',
-            onEachFeature: pop_POLYGONESgeojson_3,
-            style: style_POLYGONESgeojson_3_0,
+            dataVar: 'json_POLYGONESgeojson_5',
+            layerName: 'layer_POLYGONESgeojson_5',
+            pane: 'pane_POLYGONESgeojson_5',
+            onEachFeature: pop_POLYGONESgeojson_5,
+            style: style_POLYGONESgeojson_5_0,
         });
-        bounds_group.addLayer(layer_POLYGONESgeojson_3);
-        map.addLayer(layer_POLYGONESgeojson_3);
+        bounds_group.addLayer(layer_POLYGONESgeojson_5);
+        map.addLayer(layer_POLYGONESgeojson_5);
         var overlaysTree = [
-            {label: '<img src="legend/POLYGONESgeojson_3.png" /> POLYGONES geojson', layer: layer_POLYGONESgeojson_3},
+            {label: '<img src="legend/POLYGONESgeojson_5.png" /> POLYGONES geojson', layer: layer_POLYGONESgeojson_5},
+            {label: '<img src="legend/Point_reference_4.png" /> Point_reference ', layer: layer_Point_reference_4},
+            {label: '<img src="legend/points_fixes_msurs_3.png" /> points_fixes_mésurés', layer: layer_points_fixes_msurs_3},
             {label: '<img src="legend/POINTSgeojson_2.png" /> POINTSgeojson', layer: layer_POINTSgeojson_2},
             {label: '<img src="legend/LIGNEgeojson_1.png" /> LIGNEgeojson', layer: layer_LIGNEgeojson_1},
             {label: "OpenStreetMap", layer: layer_OpenStreetMap_0, radioGroup: 'bm' },]
